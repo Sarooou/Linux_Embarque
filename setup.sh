@@ -112,11 +112,12 @@ step "Build Configuration"
 
 cat > .setup-build.sh <<'INNER'
 #!/bin/bash
-set -eu
+set -e
 
 ROOT="${WORKDIR_ROOT:-/workdir}"
 cd "$ROOT"
 
+set +u
 # shellcheck disable=SC1091
 source openembedded-core/oe-init-build-env >/dev/null
 set -u
