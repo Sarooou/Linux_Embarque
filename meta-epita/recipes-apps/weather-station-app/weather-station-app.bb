@@ -10,11 +10,6 @@ SRC_URI = "file://weather-station.c \
 
 S = "${UNPACKDIR}"
 
-inherit update-rc.d
-
-INITSCRIPT_NAME = "weather-station"
-INITSCRIPT_PARAMS = "defaults 90"
-
 do_compile() {
     ${CC} ${CFLAGS} ${LDFLAGS} ${S}/weather-station.c -o ${B}/weather-station -lssd1306_i2c
 }
@@ -22,7 +17,14 @@ do_compile() {
 do_install() {
     install -d ${D}${bindir}
     install -m 0755 ${B}/weather-station ${D}${bindir}/weather-station
+
+    # Init
     install -d ${D}${sysconfdir}/init.d
-    install -m 0755 ${UNPACKDIR}/weather-station.init \
+    install -m 0755 ${S}/weather-station.init \
         ${D}${sysconfdir}/init.d/weather-station
+
+    # /etc/init.d/rcS (start) et /etc/init.d/rcK (stop)
+    install -d ${D}${sysconfdir}/rcS.d ${D}${sysconfdir}/rc6.d
+    ln -sf ../init.d/weather-station ${D}${sysconfdir}/rcS.d/S99weather-station
+    ln -sf ../init.d/weather-station ${D}${sysconfdir}/rc6.d/K01weather-station
 }

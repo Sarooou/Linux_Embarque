@@ -11,13 +11,13 @@ export SSD1306_HEIGHT=32
 # Run
 case "$1" in
     start)
+        sleep 2
+        mkdir -p /var/run
         start-stop-daemon -S -b -m -p "$PIDFILE" -x "$DAEMON"
-        echo "done"
         ;;
     stop)
         start-stop-daemon -K -p "$PIDFILE"
         rm -f "$PIDFILE"
-        echo "done"
         ;;
     restart)
         "$0" stop
