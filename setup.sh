@@ -23,6 +23,7 @@ META_ARM_REV="${META_ARM_REV-673e8d7c5dcd14de58092eb73e6ecc5eee5c1735}"
 
 
 # ---------- Useful Functions ----------
+step() { printf '\n== %s\n' "$*"; }
 info() { printf '   %s\n' "$*"; }
 fail() { printf '\nERROR : %s\n' "$*" >&2; exit 1; }
 
