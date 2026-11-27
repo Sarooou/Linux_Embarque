@@ -61,7 +61,7 @@ done
 if [ -n "$missing" ]; then
 	fail "Missed : $missing"
 fi
-chmod +x run-linuxemb-container.sh
+chmod +x tools/run-linuxemb-container.sh
 
 # ---------- 1. PC Tools ----------
 step "PC Tools"
